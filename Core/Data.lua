@@ -29,7 +29,6 @@ local _G = getfenv(0)
 local _, private = ...
 local LibStub = _G.LibStub
 local BZ = Atlas_GetLocaleLibBabble("LibBabble-SubZone-3.0")
-local BF = Atlas_GetLocaleLibBabble("LibBabble-Faction-3.0")
 local L = LibStub("AceLocale-3.0"):GetLocale(private.addon_name)
 local ALC = LibStub("AceLocale-3.0"):GetLocale("Atlas")
 ---@type AtlasAddon
@@ -69,6 +68,10 @@ end
 
 local function getItemTitlebyID(title, id)
 	return Atlas:GetItemTitlebyID(title, id)
+end
+
+local function getFactionName(factionName, factionID)
+	return Atlas:GetFactionName(factionName, factionID)
 end
 
 -- local constants for easier access
@@ -797,7 +800,7 @@ db.AtlasMaps = {
 		JournalInstanceID = 362,
 		Module = "Atlas_MistsofPandaria",
 		NextMap = "ThroneofThunderB",
-		{ ORNG..REPUTATION..COLON..BF["Shado-Pan Assault"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("Shado-Pan Assault", 1435) },
 		{ BLUE.." A) "..ENTRANCE, 10001 },
 		{ BLUE.." B) "..CONNECTION, 10002 },
 		{ WHIT.." 1) "..getBossName("Jin'rokh the Breaker", 827), 827 },
@@ -833,7 +836,7 @@ db.AtlasMaps = {
 		Module = "Atlas_MistsofPandaria",
 		PrevMap = "ThroneofThunderA",
 		NextMap = "ThroneofThunderC",
-		{ ORNG..REPUTATION..COLON..BF["Shado-Pan Assault"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("Shado-Pan Assault", 1435) },
 		{ BLUE.." B-C) "..CONNECTION, 10001 },
 		{ WHIT.." 4) "..getBossName("Tortos", 825), 825 },
 		{ WHIT.." 5) "..getBossName("Megaera", 821), 821 },
@@ -863,7 +866,7 @@ db.AtlasMaps = {
 		Module = "Atlas_MistsofPandaria",
 		PrevMap = "ThroneofThunderB",
 		NextMap = "ThroneofThunderD",
-		{ ORNG..REPUTATION..COLON..BF["Shado-Pan Assault"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("Shado-Pan Assault", 1435) },
 		{ BLUE.." C-E) "..CONNECTION, 10001 },
 		{ WHIT.." 7) "..getBossName("Durumu the Forgotten", 818), 818 },
 		{ ORNG..INDENT..L["Focused Eye"]..L_PAREN..RARE..R_PAREN },
@@ -895,7 +898,7 @@ db.AtlasMaps = {
 		JournalInstanceID = 362,
 		Module = "Atlas_MistsofPandaria",
 		PrevMap = "ThroneofThunderC",
-		{ ORNG..REPUTATION..COLON..BF["Shado-Pan Assault"] },
+		{ ORNG..REPUTATION..COLON..getFactionName("Shado-Pan Assault", 1435) },
 		{ BLUE.." D-F) "..CONNECTION, 10001 },
 		{ WHIT.." 10) "..getBossName("Iron Qon", 817), 817 },
 		{ WHIT..INDENT..getBossName("Dam'ren", 817, 4), 817 },
